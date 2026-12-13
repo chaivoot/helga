@@ -3,6 +3,9 @@ import { site } from '../data/site';
 import Icon from './Icon.astro';
 
 const { contact } = site;
+
+// The credit is linked from the home page only, not from every page.
+const isHome = Astro.url.pathname === '/';
 ---
 
 <footer class="ftr">
@@ -37,6 +40,20 @@ const { contact } = site;
       </span>
     </div>
   </div>
+  <div class="wrap">
+    <p class="credit">
+    Website by{' '}
+    {
+      isHome ? (
+        <a href="https://dogsanook.com" class="quiet-link" target="_blank" rel="noopener">
+          หมาสนุก
+        </a>
+      ) : (
+        'หมาสนุก'
+      )
+    }
+    </p>
+  </div>
 </footer>
 
 <!-- Floating LINE button (mobile only) -->
@@ -51,10 +68,17 @@ const { contact } = site;
     color: #cfc4b8;
   }
   .cols {
-    padding-block: 48px 96px;
+    padding-block: 48px 32px;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 32px;
+  }
+  .credit {
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    margin: 0;
+    padding-block: 18px 96px;
+    font-size: 13px;
+    color: #a99c90;
   }
   .col {
     display: flex;
